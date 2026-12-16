@@ -33,5 +33,10 @@ jobs:
       - name: Auditar dependencias
         run: pip-audit -r requirements.txt
 
+      - name: Limpiar configuración Docker
+        run: |
+          mkdir -p ~/.docker
+          echo '{}' > ~/.docker/config.json
+
       - name: Construir imagen
         run: docker build -t devsecops-demo .
